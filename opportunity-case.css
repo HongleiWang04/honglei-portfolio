@@ -14,12 +14,12 @@
   background: linear-gradient(140deg,#fffdf5ed,#e8f2e9e8);
   color: var(--ink);
 }
-.opportunity-main { min-width: 0; container-type: inline-size; }
+.opportunity-main { min-width: 0; }
 .opportunity-feature h3 {
-  margin: 16px 0 24px;
-  font-size: clamp(14px,6.1cqi,36px);
+  margin: 12px 0 22px;
+  font-size: clamp(22px,2.6vw,33px);
   line-height: 1.3;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .opportunity-screenshot {
   display: block;
@@ -29,9 +29,12 @@
   border: 1px solid #dce7d8;
   border-radius: 14px;
 }
-.opportunity-main > p:not(.myday-overline),
+.project-notes p, .project-notes dd,
 .opportunity-example p,
 .opportunity-details dd { color: #515c4e; font-size: 16px; line-height: 1.8; }
+.project-notes h4, .project-notes dt { color: #405c48; font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+.project-notes h4:not(:first-child) { margin-top: 15px; }
+.project-notes dd { margin: 0; }
 .opportunity-main strong, .opportunity-details dd strong { color: #344b3c; }
 .opportunity-feature .myday-overline { color: #596b56; font-size: 13px; }
 .opportunity-example { margin: 22px 0 0; padding: 15px 17px; border-left: 3px solid #b59a56; background: #f3edd9dc; border-radius: 0 12px 12px 0; }
@@ -41,14 +44,32 @@
 .opportunity-details dl { display: grid; gap: 15px; margin: 0; }
 .opportunity-details dt { margin-bottom: 3px; font-size: 15px; font-weight: 700; color: #405c48; }
 .opportunity-details dd { margin: 0; }
-.opportunity-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 19px; padding-top: 16px; border-top: 1px solid #dce7d8; }
+.opportunity-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 19px; padding-top: 16px; border-top: 1px solid #dce7d8; }
+.opportunity-metrics-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .opportunity-metrics strong, .opportunity-metrics span { display: block; }
 .opportunity-metrics strong { font-size: clamp(24px,3vw,32px); color: #405c48; }
 .opportunity-metrics span { font-size: 14px; color: #515c4e; }
+.solar-summary { align-self: center; }
+.solar-summary .opportunity-metrics { margin: 0; padding: 0; border: 0; row-gap: 18px; }
+.projects .myday-feature { margin-top: 26px; }
+.myday-feature h3 > span { font-size: .58em; line-height: 1.65; letter-spacing: .01em; }
+.myday-practice { display: grid; gap: 14px; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid #dce4d2; }
+.internship-availability { display: flex; flex-wrap: wrap; align-items: center; column-gap: .6em; margin-top: 14px; font-size: 13px; color: #566552; }
+.internship-availability span + span::before { content: "｜"; margin-right: .45em; color: #818975; }
+.capability-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 22px; }
+.capability-card { border-radius: 18px; padding: 20px; }
+.capability-card h3 { color: #405c48; font-size: 17px; margin-bottom: 6px; }
+.capability-card p { color: #515c4e; font-size: 14px; line-height: 1.85; }
 @media (max-width: 880px) {
   .opportunity-feature { grid-template-columns: 1fr; gap: 23px; }
   .opportunity-feature .myday-links { flex-wrap: wrap; }
 }
 @media (max-width: 480px) {
   .opportunity-feature { padding-inline: clamp(16px,5vw,24px); }
+}
+@media (max-width: 700px) {
+  .capability-grid { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 380px) {
+  .opportunity-metrics-three { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
